@@ -38,6 +38,7 @@ export const Footer = () => {
             <ul className="space-y-2 text-sm text-slate-400">
               <li><a href="/" className="hover:text-white">Accueil</a></li>
               <li><a href="#produits" className="hover:text-white">Produits</a></li>
+              <li><a href="#galerie" className="hover:text-white">Galerie</a></li>
               <li><a href="#contact" className="hover:text-white">Contact</a></li>
             </ul>
           </div>

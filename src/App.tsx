@@ -7,6 +7,7 @@ import { ProductDetail } from './components/ProductDetail'
 import { CartDrawer } from './components/CartDrawer'
 import { CheckoutModal } from './components/CheckoutModal'
 import { ContactModal } from './components/ContactModal'
+import { PhotoGalleryModal } from './components/PhotoGalleryModal'
 import { Footer } from './components/Footer'
 import { CartProvider } from './context/CartContext'
 import { type Product } from './data/products'
@@ -16,11 +17,12 @@ function App() {
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null)
   const [showCheckout, setShowCheckout] = useState(false)
+  const [showGallery, setShowGallery] = useState(false)
 
   return (
     <CartProvider>
       <div className="min-h-screen bg-background text-foreground">
-        <Header />
+        <Header onGalleryClick={() => setShowGallery(true)} />
         <HeroSection />
         <CategoryTabs
           activeCategory={activeCategory}
@@ -46,6 +48,10 @@ function App() {
         <CheckoutModal
           isOpen={showCheckout}
           onClose={() => setShowCheckout(false)}
+        />
+        <PhotoGalleryModal
+          isOpen={showGallery}
+          onClose={() => setShowGallery(false)}
         />
         <ContactModal />
         <Footer />

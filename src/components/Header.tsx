@@ -2,7 +2,11 @@ import { RiMenu3Line, RiSearchLine, RiShoppingCart2Line } from 'react-icons/ri'
 import { useState } from 'react'
 import { useCart } from '../context/CartContext'
 
-export const Header = () => {
+type HeaderProps = {
+  onGalleryClick?: () => void
+}
+
+export const Header = ({ onGalleryClick }: HeaderProps) => {
   const [menuOpen, setMenuOpen] = useState(false)
   const { totalItems } = useCart()
 
@@ -13,9 +17,19 @@ export const Header = () => {
     drawer.classList.add('translate-x-0')
   }
 
+  const handleNavLinkClick = (href: string) => {
+    if (href === '#galerie' && onGalleryClick) {
+      setMenuOpen(false)
+      onGalleryClick()
+    } else if (href === '#galerie') {
+      onGalleryClick?.()
+    }
+  }
+
   const navLinks = [
     { href: '/', label: 'Accueil' },
     { href: '#produits', label: 'Produits' },
+    { href: '#galerie', label: 'Galerie' },
     { href: '#contact', label: 'Contact' },
   ]
 
@@ -39,6 +53,12 @@ export const Header = () => {
               key={link.href}
               href={link.href}
               className="text-slate-700 hover:text-forest-700 transition-colors"
+              onClick={(e) => {
+                if (link.href === '#galerie') {
+                  e.preventDefault()
+                  onGalleryClick?.()
+                }
+              }}
             >
               {link.label}
             </a>
@@ -76,7 +96,15 @@ export const Header = () => {
                 <a
                   key={link.href}
                   href={link.href}
-                  onClick={() => setMenuOpen(false)}
+                  onClick={(e) => {
+                    if (link.href === '#galerie') {
+                      e.preventDefault()
+                      setMenuOpen(false)
+                      onGalleryClick?.()
+                    } else {
+                      setMenuOpen(false)
+                    }
+                  }}
                   className="block text-lg font-medium text-forest-800 hover:text-forest-600"
                 >
                   {link.label}
