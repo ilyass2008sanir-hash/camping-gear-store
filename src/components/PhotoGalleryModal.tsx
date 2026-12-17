@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react"
 import { FaTimes, FaChevronLeft, FaChevronRight, FaCamera } from "react-icons/fa"
-import { type CommunityPhoto, loadPhotos, addPhoto, generateId } from "../types/photo"
+import { type CommunityPhoto, type GalleryPhotoRecord, convertRecordToPhoto, loadPhotos } from "../types/photo"
+import { supabase, isSupabaseConfigured } from "../lib/supabase"
 
 type PhotoUploadModalProps = {
   isOpen: boolean
@@ -72,12 +73,12 @@ export const PhotoGalleryModal = ({ isOpen, onClose, onPhotoAdded }: PhotoUpload
     caption: ""
   })
   const [selectedFile, setSelectedFile] = useState<File | null>(null)
+  const [isUploading, setIsUploading] = useState(false)
+  const [error, setError] = useState<string>("")
 
   useEffect(() => {
     if (isOpen) {
-      const stored = loadPhotos()
-      const combined = [...StarterPhotos, ...stored]
-      setPhotos(combined)
+      loadPhotosFromSupabase()
     }
   }, [isOpen])
 
@@ -87,10 +88,34 @@ export const PhotoGalleryModal = ({ isOpen, onClose, onPhotoAdded }: PhotoUpload
       setSelectedFile(null)
       setUploadForm({ author: "", location: "", caption: "" })
       setPreviewUrl("")
+      setError("")
     }
   }, [isOpen])
 
-  if (!isOpen) return null
+  const loadPhotosFromSupabase = async () => {
+    if (!isSupabaseConfigured || !supabase) {
+      const stored = loadPhotos()
+      setPhotos(stored.length > 0 ? stored : StarterPhotos)
+      return
+    }
+
+    try {
+      const { data, error } = await supabase
+        .from<GalleryPhotoRecord>('gallery_photos')
+        .select('*')
+        .order('created_at', { ascending: false })
+
+      if (error || !data || data.length === 0) {
+        const stored = loadPhotos()
+        setPhotos(stored.length > 0 ? stored : StarterPhotos)
+      } else {
+        setPhotos(data.map(convertRecordToPhoto))
+      }
+    } catch (e) {
+      const stored = loadPhotos()
+      setPhotos(stored.length > 0 ? stored : StarterPhotos)
+    }
+  }
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
@@ -104,31 +129,93 @@ export const PhotoGalleryModal = ({ isOpen, onClose, onPhotoAdded }: PhotoUpload
     }
   }
 
-  const handleSubmit = () => {
-    if (!selectedFile || !uploadForm.author.trim()) return
+  const uploadToSupabase = async (file: File): Promise<string | null> => {
+    if (!supabase) return null
 
-    const reader = new FileReader()
-    reader.onload = () => {
-      const newPhoto: CommunityPhoto = {
-        id: generateId(),
-        imageUrl: reader.result as string,
-        originalName: selectedFile.name,
-        author: uploadForm.author.trim(),
-        location: uploadForm.location.trim() || undefined,
-        caption: uploadForm.caption.trim(),
-        date: new Date().toLocaleDateString('fr-FR', {
-          day: 'long',
-          month: 'long',
-          year: 'numeric'
+    const fileName = `${Date.now()}-${file.name}`
+    const { data, error } = await supabase.storage
+      .from('gallery-images')
+      .upload(fileName, file, {
+        contentType: file.type
+      })
+
+    if (error) {
+      console.error('Upload error:', error)
+      return null
+    }
+
+    return supabase.storage
+      .from('gallery-images')
+      .getPublicUrl(fileName)
+      .data?.publicUrl
+  }
+
+  const saveToSupabase = async (photo: Omit<GalleryPhotoRecord, 'id' | 'created_at'>): Promise<boolean> => {
+    if (!supabase) return false
+
+    const { error } = await supabase
+      .from('gallery_photos')
+      .insert(photo)
+
+    if (error) {
+      console.error('Save error:', error)
+      return false
+    }
+
+    return true
+  }
+
+  const handleSubmit = async () => {
+    if (!selectedFile || !uploadForm.author.trim() || !uploadForm.caption.trim()) return
+
+    setIsUploading(true)
+    setError("")
+
+    try {
+      if (isSupabaseConfigured && supabase) {
+        const imageUrl = await uploadToSupabase(selectedFile)
+        if (!imageUrl) throw new Error("Échec de l'upload de l'image")
+
+        const success = await saveToSupabase({
+          image_url: imageUrl,
+          author_name: uploadForm.author.trim(),
+          location: uploadForm.location.trim() || null,
+          caption: uploadForm.caption.trim()
         })
+
+        if (!success) throw new Error("Échec de l'enregistrement de la photo")
+      } else {
+        const reader = new FileReader()
+        reader.onload = () => {
+          const newPhoto: CommunityPhoto = {
+            id: Date.now().toString(36) + Math.random().toString(36).substr(2, 5),
+            imageUrl: reader.result as string,
+            author: uploadForm.author.trim(),
+            location: uploadForm.location.trim() || undefined,
+            caption: uploadForm.caption.trim(),
+            date: new Date().toLocaleDateString('fr-FR', {
+              day: 'long',
+              month: 'long',
+              year: 'numeric'
+            })
+          }
+
+          const updated = [newPhoto, ...photos]
+          setPhotos(updated)
+          localStorage.setItem("community_photos", JSON.stringify(updated))
+        }
+        reader.readAsDataURL(selectedFile)
       }
 
-      addPhoto(newPhoto)
       onPhotoAdded?.()
       setShowUpload(false)
-      setPhotos([...StarterPhotos, ...loadPhotos()])
+      setPhotos([...photos])
+      await loadPhotosFromSupabase()
+    } catch (err: any) {
+      setError(err.message || "Une erreur s'est produite")
+    } finally {
+      setIsUploading(false)
     }
-    reader.readAsDataURL(selectedFile)
   }
 
   const openPhoto = (index: number) => {
@@ -168,6 +255,7 @@ export const PhotoGalleryModal = ({ isOpen, onClose, onPhotoAdded }: PhotoUpload
               <button
                 onClick={() => setShowUpload(true)}
                 className="flex items-center gap-2 px-4 py-2 rounded-lg bg-forest-500 text-white font-medium hover:bg-forest-600 transition-colors"
+                disabled={isUploading}
               >
                 <FaCamera />
                 Partager ma photo
@@ -250,16 +338,24 @@ export const PhotoGalleryModal = ({ isOpen, onClose, onPhotoAdded }: PhotoUpload
             <button
               onClick={() => setShowUpload(false)}
               className="absolute top-4 right-4 text-slate-500 hover:text-slate-800"
+              disabled={isUploading}
             >
               <FaTimes />
             </button>
 
             <h3 className="text-xl font-bold text-foreground mb-4">Partager ma photo</h3>
 
+            {error && (
+              <div className="bg-red-50 border border-red-200 rounded-lg p-3 mb-4">
+                <p className="text-red-700 text-sm">{error}</p>
+              </div>
+            )}
+
             <div className="space-y-4">
               <div
                 onClick={() => document.getElementById('photo-upload')?.click()}
                 className="border-2 border-dashed border-slate-300 rounded-lg p-6 text-center cursor-pointer hover:border-forest-400 transition-colors"
+                disabled={isUploading}
               >
                 <input
                   type="file"
@@ -283,6 +379,14 @@ export const PhotoGalleryModal = ({ isOpen, onClose, onPhotoAdded }: PhotoUpload
                 </div>
               )}
 
+              {!isSupabaseConfigured && (
+                <div className="bg-amber-50 border border-amber-200 rounded-lg p-3">
+                  <p className="text-amber-700 text-xs">
+                    <strong>Mode local :</strong> L'application n'est pas connectée à Supabase. Les photos seront sauvegardées localement.
+                  </p>
+                </div>
+              )}
+
               <div>
                 <label className="block text-sm font-medium text-foreground mb-1">Prénom / Pseudo *</label>
                 <input
@@ -291,6 +395,7 @@ export const PhotoGalleryModal = ({ isOpen, onClose, onPhotoAdded }: PhotoUpload
                   onChange={(e) => setUploadForm({ ...uploadForm, author: e.target.value })}
                   className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-forest-500"
                   placeholder="Votre nom"
+                  disabled={isUploading}
                 />
               </div>
 
@@ -302,6 +407,7 @@ export const PhotoGalleryModal = ({ isOpen, onClose, onPhotoAdded }: PhotoUpload
                   onChange={(e) => setUploadForm({ ...uploadForm, location: e.target.value })}
                   className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-forest-500"
                   placeholder="Ex: Parc de Toubkal, Forêt de Maâmora"
+                  disabled={isUploading}
                 />
               </div>
 
@@ -313,15 +419,16 @@ export const PhotoGalleryModal = ({ isOpen, onClose, onPhotoAdded }: PhotoUpload
                   className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-forest-500"
                   placeholder="Décrivez votre moment de camping..."
                   rows={3}
+                  disabled={isUploading}
                 />
               </div>
 
               <button
                 onClick={handleSubmit}
-                disabled={!selectedFile || !uploadForm.author.trim() || !uploadForm.caption.trim()}
+                disabled={!selectedFile || !uploadForm.author.trim() || !uploadForm.caption.trim() || isUploading}
                 className="w-full py-3 rounded-lg bg-forest-500 text-white font-semibold hover:bg-forest-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                Ajouter à la galerie
+                {isUploading ? "Envoi en cours..." : "Ajouter à la galerie"}
               </button>
             </div>
           </div>

@@ -1,11 +1,19 @@
 export type CommunityPhoto = {
   id: string
   imageUrl: string
-  originalName: string
   author: string
   location?: string
   caption: string
   date: string
+}
+
+export type GalleryPhotoRecord = {
+  id: string
+  image_url: string
+  author_name: string
+  location: string | null
+  caption: string
+  created_at: string
 }
 
 export const STORAGE_KEY = "community_photos"
@@ -31,4 +39,19 @@ export function addPhoto(photo: CommunityPhoto): void {
 
 export function generateId(): string {
   return Date.now().toString(36) + Math.random().toString(36).substr(2, 5)
+}
+
+export function convertRecordToPhoto(record: GalleryPhotoRecord): CommunityPhoto {
+  return {
+    id: record.id,
+    imageUrl: record.image_url,
+    author: record.author_name,
+    location: record.location ?? undefined,
+    caption: record.caption,
+    date: new Date(record.created_at).toLocaleDateString('fr-FR', {
+      day: 'long',
+      month: 'long',
+      year: 'numeric'
+    })
+  }
 }
