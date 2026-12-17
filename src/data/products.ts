@@ -57,7 +57,47 @@ export function buildCartWhatsAppLink(items: Array<{
   const message =
     `Bonjour, je souhaite commander :\n` +
     lines.join("\n") +
-    `\n\nTotal : ${total} ${items[0]?.currency ?? "DH"}\n\nMerci de me confirmer la disponibilité et les modalités de livraison.`
+    `\n\nTotal : ${total} ${items[0]?.currency ?? "DH"}\n\nVeuillez me confirmer la livraison.`
+  return buildWhatsAppLink(message)
+}
+
+type DeliveryInfo = {
+  prenom: string
+  nom: string
+  adresse: string
+  telephone?: string
+}
+
+export function buildOrderWhatsAppLink(
+  items: Array<{
+    name: string
+    variantName?: string
+    quantity: number
+    price: number
+  }>,
+  deliveryInfo: DeliveryInfo,
+  shippingMethod: "express" | "standard",
+  total: number
+): string {
+  const itemLines = items.map(
+    (it, i) =>
+      `${i + 1}. ${it.name}${it.variantName ? ` (${it.variantName})` : ""} x${it.quantity} — ${it.price * it.quantity} DH`
+  )
+  const subtotal = items.reduce((s, it) => s + it.price * it.quantity, 0)
+  const shippingCost = shippingMethod === "express" ? 20 : 0
+  const shippingName = shippingMethod === "express" ? "Livraison Express" : "Livraison Standard"
+
+  const message =
+    `Bonjour, je souhaite passer la commande :\n\n` +
+    `🛒 PRODUITS :\n` +
+    itemLines.join("\n") +
+    `\n\n💰 RÉCAPITULATIF :\n` +
+    `Sous-total : ${subtotal} DH\n` +
+    `${shippingName} : ${shippingCost} DH\n` +
+    `TOTAL : ${total} DH\n\n` +
+    `📦 LIVRAISON :\nPrenom : ${deliveryInfo.prenom}\nNom : ${deliveryInfo.nom}\nAdresse : ${deliveryInfo.adresse}${deliveryInfo.telephone ? `\nTéléphone : ${deliveryInfo.telephone}` : ""}\n\n` +
+    `Merci de me confirmer la livraison.`
+
   return buildWhatsAppLink(message)
 }
 

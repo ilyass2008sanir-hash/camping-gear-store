@@ -3,7 +3,11 @@ import { FiShoppingCart, FiX } from "react-icons/fi"
 import { useCart } from "../context/CartContext"
 import { buildCartWhatsAppLink } from "../data/products"
 
-export const CartDrawer = () => {
+type CartDrawerProps = {
+  onCheckout?: () => void
+}
+
+export const CartDrawer = ({ onCheckout }: CartDrawerProps) => {
   const { cartItems, totalItems, totalPrice, removeItem, clearCart } = useCart()
 
   const closeCart = () => {
@@ -84,23 +88,18 @@ export const CartDrawer = () => {
               </div>
             </div>
 
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 w-full py-3.5 rounded-lg bg-[#25D366] text-white font-semibold hover:bg-[#1da851] transition-colors"
+            <button
+              onClick={() => {
+                closeCart()
+                onCheckout && onCheckout()
+              }}
+              className="w-full flex items-center justify-center gap-2 py-3.5 rounded-lg bg-[#25D366] text-white font-semibold hover:bg-[#1da851] transition-colors text-lg"
             >
-              <FaWhatsapp className="text-lg" />
-              Commander sur WhatsApp
-            </a>
+              <FaWhatsapp />
+              Valider la commande
+            </button>
 
             <div className="flex gap-3">
-              <button
-                onClick={clearCart}
-                className="flex-1 py-2.5 border border-slate-300 rounded-lg text-slate-700 hover:bg-slate-100 text-sm"
-              >
-                Vider le panier
-              </button>
               <button
                 onClick={closeCart}
                 className="flex-1 py-2.5 border border-slate-300 rounded-lg text-slate-700 hover:bg-slate-100 text-sm"

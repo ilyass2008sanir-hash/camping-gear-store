@@ -13,15 +13,36 @@ const angleLabels: Record<string, string> = {
 type ProductCardProps = {
   product: Product
   onClick?: (product: Product) => void
+  onCheckout?: () => void
 }
 
-export const ProductCard = ({ product, onClick }: ProductCardProps) => {
+export const ProductCard = ({ product, onClick, onCheckout }: ProductCardProps) => {
   const [selectedVariant, setSelectedVariant] = useState(product.variants[0] || null)
   const [currentAngle, setCurrentAngle] = useState(0)
   const { addToCart } = useCart()
 
   const handleClick = () => {
     if (onClick) onClick(product)
+  }
+
+  const handleAddToCart = (e: React.MouseEvent) => {
+    e.stopPropagation()
+    if (selectedVariant) {
+      addToCart({
+        productId: product.id,
+        variantId: selectedVariant.id,
+        quantity: 1,
+        name: product.name,
+        price: selectedVariant.price,
+        image: product.images[0].url,
+        variantName: selectedVariant.name,
+      })
+    }
+  }
+
+  const handleCheckout = (e: React.MouseEvent) => {
+    e.stopPropagation()
+    if (onCheckout) onCheckout()
   }
 
   return (
@@ -99,19 +120,7 @@ export const ProductCard = ({ product, onClick }: ProductCardProps) => {
 
           <div className="flex gap-2">
             <button
-              onClick={(e) => {
-                e.stopPropagation()
-                selectedVariant &&
-                  addToCart({
-                    productId: product.id,
-                    variantId: selectedVariant.id,
-                    quantity: 1,
-                    name: product.name,
-                    price: selectedVariant.price,
-                    image: product.images[0].url,
-                    variantName: selectedVariant.name,
-                  })
-              }}
+              onClick={handleAddToCart}
               disabled={!selectedVariant?.inStock}
               className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg border border-forest-500 text-forest-700 hover:bg-forest-50 text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
@@ -119,16 +128,13 @@ export const ProductCard = ({ product, onClick }: ProductCardProps) => {
               Panier
             </button>
 
-            <a
-              href={buildProductWhatsAppLink(product, selectedVariant?.name, selectedVariant?.price)}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg bg-[#25D366] text-white text-sm font-semibold hover:bg-[#1da851] transition-colors text-center"
+            <button
+              onClick={handleCheckout}
+              className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg bg-[#25D366] text-white text-sm font-semibold hover:bg-[#1da851] transition-colors"
             >
               <FaWhatsapp className="text-base" />
               Commander
-            </a>
+            </button>
           </div>
 
           <button

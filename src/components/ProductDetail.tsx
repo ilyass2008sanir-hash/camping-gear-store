@@ -1,14 +1,15 @@
 import { useState, useEffect } from "react"
 import { FaWhatsapp, FaTimes, FaShoppingCart } from "react-icons/fa"
 import { useCart } from "../context/CartContext"
-import { buildProductWhatsAppLink, type Product } from "../data/products"
+import { type Product } from "../data/products"
 
 type ProductDetailProps = {
   product: Product | null
   onClose: () => void
+  onCheckout?: () => void
 }
 
-export const ProductDetail = ({ product, onClose }: ProductDetailProps) => {
+export const ProductDetail = ({ product, onClose, onCheckout }: ProductDetailProps) => {
   const [selectedVariant, setSelectedVariant] = useState(
     product?.variants[0] || null
   )
@@ -38,9 +39,11 @@ export const ProductDetail = ({ product, onClose }: ProductDetailProps) => {
     }
   }
 
-  const whatsappMessage = selectedVariant
-    ? `Bonjour, je souhaite commander : ${product.name} (${selectedVariant.name}) - ${selectedVariant.price} DH. Pouvez-vous me confirmer la disponibilité et les modalités de livraison ?`
-    : `Bonjour, je souhaite commander : ${product.name} - ${selectedVariant?.price ?? 0} DH. Pouvez-vous me confirmer la disponibilité et les modalités de livraison ?`
+  const handleCheckout = () => {
+    handleAddToCart()
+    onClose()
+    onCheckout?.()
+  }
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto">
@@ -149,15 +152,14 @@ export const ProductDetail = ({ product, onClose }: ProductDetailProps) => {
                     Ajouter au panier
                   </button>
 
-                  <a
-                    href={buildProductWhatsAppLink(product, selectedVariant?.name, selectedVariant?.price)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-[#25D366] text-white font-semibold hover:bg-[#1da851] transition-colors text-center"
+                  <button
+                    onClick={handleCheckout}
+                    disabled={!onCheckout || !selectedVariant?.inStock}
+                    className="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-[#25D366] text-white font-semibold hover:bg-[#1da851] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <FaWhatsapp />
-                    Commander sur WhatsApp
-                  </a>
+                    Commander
+                  </button>
                 </div>
               </div>
             </div>

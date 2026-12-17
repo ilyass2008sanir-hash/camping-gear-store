@@ -7,9 +7,10 @@ type ProductGridProps = {
   activeCategory: string
   searchQuery: string
   onProductClick?: (product: Product) => void
+  onCheckout?: () => void
 }
 
-export const ProductGrid = ({ activeCategory, searchQuery, onProductClick }: ProductGridProps) => {
+export const ProductGrid = ({ activeCategory, searchQuery, onProductClick, onCheckout }: ProductGridProps) => {
   const filtered = useMemo(() => {
     const query = searchQuery.trim().toLowerCase()
     return products.filter((p) => {
@@ -41,7 +42,7 @@ export const ProductGrid = ({ activeCategory, searchQuery, onProductClick }: Pro
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
             {filtered.map((product) => (
-              <ProductCard key={product.id} product={product} onClick={onProductClick} />
+              <ProductCard key={product.id} product={product} onClick={onProductClick} onCheckout={onCheckout} />
             ))}
           </div>
         )}
