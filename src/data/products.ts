@@ -436,8 +436,8 @@ export const products: Product[] = [
       },
     ],
     variants: [
-      { id: "7a", name: "1 Bâton Alu", price: 180, inStock: true },
-      { id: "7b", name: "Paire Réglable + Pattes Neige", price: 180, inStock: true },
+      { id: "7a", name: "1 Bâton Alu", price: 140, inStock: true },
+      { id: "7b", name: "Paire Réglable + Pattes Neige", price: 140, inStock: true },
     ],
     category: "Trekking & Protection",
     weight: "420 g / paire",
