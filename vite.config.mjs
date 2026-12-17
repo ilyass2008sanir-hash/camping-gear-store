@@ -1,9 +1,9 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import tailwindcssVite from '@tailwindcss/vite'
+import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
-  plugins: [react(), tailwindcssVite.default],
+  plugins: [react(), ...tailwindcss()],
   build: {
     outDir: 'dist',
     sourcemap: true,

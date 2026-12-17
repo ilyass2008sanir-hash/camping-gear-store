@@ -7,14 +7,14 @@ export const HeroSection = () => {
     {
       title: "Gear Up for the Wild",
       subtitle: "Premium camping tools tested in the field",
-      image: "https://images.unsplash.com/photo-1587369675617-7e5c1d74c9e9?auto=format&fit=crop&w=1600&q=80",
+      image: "https://images.unsplash.com/photo-1508873696983-2dfd5898f08b?auto=format&fit=crop&w=1600&q=80",
       alt: "Camping scene with gear",
     },
     {
       title: "Lightweight. Durable. Essential.",
       subtitle: "From stoves to shelters, we've got you covered",
-      image: "https://images.unsplash.com/photo-1587369675617-7e5c1d74c9e9?auto=format&fit=crop&w=1600&q=80",
-      alt: "Camping gear closeup",
+      image: "https://images.unsplash.com/photo-1444012104069-996724bf4a0a?auto=format&fit=crop&w=1600&q=80",
+      alt: "Tent set up in a forest clearing",
     },
   ]
 

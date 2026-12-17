@@ -7,6 +7,13 @@
       "runtimeArgs": ["run", "dev"],
       "cwd": "C:\\Users\\DZOUZI\\Desktop\\camping-gear-store",
       "port": 5173
+    },
+    {
+      "name": "vite-preview",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "preview"],
+      "cwd": "C:\\Users\\DZOUZI\\Desktop\\camping-gear-store",
+      "port": 4173
     }
   ]
 }

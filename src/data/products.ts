@@ -52,18 +52,18 @@ export const products: Product[] = [
     ],
     images: [
       {
-        url: "https://images.unsplash.com/photo-1587369675617-7e5c1d74c9e9?auto=format&fit=crop&w=800&q=80",
-        alt: "Front 3/4 studio shot of compact stove on table",
+        url: "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=800&q=80",
+        alt: "Compact stove set with windscreen ready on a rock at camp",
         angle: "front",
       },
       {
-        url: "https://images.unsplash.com/photo-1550417195-9a204d92c5c0?auto=format&fit=crop&w=800&q=80",
-        alt: "Close-up of flame adjustment knob and fuel connection",
+        url: "https://images.unsplash.com/photo-1631635589499-afd87d52bf64?auto=format&fit=crop&w=800&q=80",
+        alt: "Close-up of canister stove burner head and ignition",
         angle: "detail",
       },
       {
-        url: "https://images.unsplash.com/photo-1587369675617-7e5c1d74c9e9?auto=format&fit=crop&w=800&q=80",
-        alt: "Stove in use on a rocky trail with steam rising from pot",
+        url: "https://images.unsplash.com/photo-1537905569824-f89f14cceb68?auto=format&fit=crop&w=800&q=80",
+        alt: "Stove boiling water on a campsite table with steam rising",
         angle: "in-use",
       },
     ],
@@ -100,17 +100,17 @@ export const products: Product[] = [
     ],
     images: [
       {
-        url: "https://images.unsplash.com/photo-1587369675617-7e5c1d74c9e9?auto=format&fit=crop&w=800&q=80",
+        url: "https://images.unsplash.com/photo-1588597575483-f4e43e191c94?auto=format&fit=crop&w=800&q=80",
         alt: "Hero front 3/4 shot of knife on wooden table",
         angle: "front",
       },
       {
-        url: "https://images.unsplash.com/photo-1587369675617-7e5c1d74c9e9?auto=format&fit=crop&w=800&q=80",
+        url: "https://images.unsplash.com/photo-1592066020953-4b41cc1e6d00?auto=format&fit=crop&w=800&q=80",
         alt: "Close-up of blade edge and Scandinavian grind",
         angle: "detail",
       },
       {
-        url: "https://images.unsplash.com/photo-1587369675617-7e5c1d74c9e9?auto=format&fit=crop&w=800&q=80",
+        url: "https://images.unsplash.com/photo-1579232289876-ed4b4ffccb09?auto=format&fit=crop&w=800&q=80",
         alt: "Knife in use splitting kindling at camp",
         angle: "in-use",
       },
@@ -149,17 +149,17 @@ export const products: Product[] = [
     ],
     images: [
       {
-        url: "https://images.unsplash.com/photo-1587369675617-7e5c1d74c9e9?auto=format&fit=crop&w=800&q=80",
+        url: "https://images.unsplash.com/photo-1555488205-d5e67846cf40?auto=format&fit=crop&w=800&q=80",
         alt: "Lantern glowing on campsite table at night",
         angle: "front",
       },
       {
-        url: "https://images.unsplash.com/photo-1587369675617-7e5c1d74c9e9?auto=format&fit=crop&w=800&q=80",
+        url: "https://images.unsplash.com/photo-1596093019686-550d740a2870?auto=format&fit=crop&w=800&q=80",
         alt: "Close-up of USB-C port and control buttons",
         angle: "detail",
       },
       {
-        url: "https://images.unsplash.com/photo-1587369675617-7e5c1d74c9e9?auto=format&fit=crop&w=800&q=80",
+        url: "https://images.unsplash.com/photo-1620354844460-766aa8db3f12?auto=format&fit=crop&w=800&q=80",
         alt: "Lantern hanging inside tent illuminating interior",
         angle: "in-use",
       },
@@ -198,17 +198,17 @@ export const products: Product[] = [
     ],
     images: [
       {
-        url: "https://images.unsplash.com/photo-1587369675617-7e5c1d74c9e9?auto=format&fit=crop&w=800&q=80",
+        url: "https://images.unsplash.com/photo-1539183204366-63a0589187ab?auto=format&fit=crop&w=800&q=80",
         alt: "Bottle and pot set on trail bench",
         angle: "front",
       },
       {
-        url: "https://images.unsplash.com/photo-1587369675617-7e5c1d74c9e9?auto=format&fit=crop&w=800&q=80",
+        url: "https://images.unsplash.com/photo-1515696955266-4f67e13219e8?auto=format&fit=crop&w=800&q=80",
         alt: "Close-up of lid threads and nesting cup",
         angle: "detail",
       },
       {
-        url: "https://images.unsplash.com/photo-1587369675617-7e5c1d74c9e9?auto=format&fit=crop&w=800&q=80",
+        url: "https://images.unsplash.com/photo-1529385101576-4e03aae38ffc?auto=format&fit=crop&w=800&q=80",
         alt: "Cooking soup over stove using the pot",
         angle: "in-use",
       },
@@ -247,17 +247,17 @@ export const products: Product[] = [
     ],
     images: [
       {
-        url: "https://images.unsplash.com/photo-1587369675617-7e5c1d74c9e9?auto=format&fit=crop&w=800&q=80",
+        url: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=800&q=80",
         alt: "Pack on hiker's back on mountain ridge",
         angle: "front",
       },
       {
-        url: "https://images.unsplash.com/photo-1587369675617-7e5c1d74c9e9?auto=format&fit=crop&w=800&q=80",
+        url: "https://images.unsplash.com/photo-1509762774605-f07235a08f1f?auto=format&fit=crop&w=800&q=80",
         alt: "Close-up of roll-top closure and welded seam",
         angle: "detail",
       },
       {
-        url: "https://images.unsplash.com/photo-1587369675617-7e5c1d74c9e9?auto=format&fit=crop&w=800&q=80",
+        url: "https://images.unsplash.com/photo-1476979735039-2fdea9e9e407?auto=format&fit=crop&w=800&q=80",
         alt: "Pack opened showing internal wet/dry compartment",
         angle: "in-use",
       },
@@ -296,17 +296,17 @@ export const products: Product[] = [
     ],
     images: [
       {
-        url: "https://images.unsplash.com/photo-1587369675617-7e5c1d74c9e9?auto=format&fit=crop&w=800&q=80",
+        url: "https://images.unsplash.com/photo-1645674364847-80dfeae3ef82?auto=format&fit=crop&w=800&q=80",
         alt: "Tarp pitched between trees in forest",
         angle: "front",
       },
       {
-        url: "https://images.unsplash.com/photo-1587369675617-7e5c1d74c9e9?auto=format&fit=crop&w=800&q=80",
+        url: "https://images.unsplash.com/photo-1588585954086-ccdb0b57d266?auto=format&fit=crop&w=800&q=80",
         alt: "Close-up of cord lock and guyline knot",
         angle: "detail",
       },
       {
-        url: "https://images.unsplash.com/photo-1587369675617-7e5c1d74c9e9?auto=format&fit=crop&w=800&q=80",
+        url: "https://images.unsplash.com/photo-1601690772364-13d8ca9cf930?auto=format&fit=crop&w=800&q=80",
         alt: "Interior view of tarp shelter during rain",
         angle: "in-use",
       },
