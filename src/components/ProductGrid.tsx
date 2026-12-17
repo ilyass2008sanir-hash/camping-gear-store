@@ -1,13 +1,15 @@
 import { useMemo } from "react"
 import { products } from "../data/products"
 import { ProductCard } from "./ProductCard"
+import { type Product } from "../data/products"
 
 type ProductGridProps = {
   activeCategory: string
   searchQuery: string
+  onProductClick?: (product: Product) => void
 }
 
-export const ProductGrid = ({ activeCategory, searchQuery }: ProductGridProps) => {
+export const ProductGrid = ({ activeCategory, searchQuery, onProductClick }: ProductGridProps) => {
   const filtered = useMemo(() => {
     const query = searchQuery.trim().toLowerCase()
     return products.filter((p) => {
@@ -39,7 +41,7 @@ export const ProductGrid = ({ activeCategory, searchQuery }: ProductGridProps) =
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
             {filtered.map((product) => (
-              <ProductCard key={product.id} product={product} />
+              <ProductCard key={product.id} product={product} onClick={onProductClick} />
             ))}
           </div>
         )}

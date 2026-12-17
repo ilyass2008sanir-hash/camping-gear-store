@@ -34,10 +34,11 @@ export function buildWhatsAppLink(message: string): string {
   return `${whatsappBase}?text=${encodeURIComponent(message)}`
 }
 
-export function buildProductWhatsAppLink(product: Product, variantName?: string): string {
+export function buildProductWhatsAppLink(product: Product, variantName?: string, price?: number): string {
   const detail = variantName ? ` (${variantName})` : ""
+  const priceText = price ? ` - ${price} DH` : ""
   return buildWhatsAppLink(
-    `Bonjour, je souhaite commander : ${product.name}${detail}. Pouvez-vous me confirmer la disponibilité et les modalités de livraison ?`
+    `Bonjour, je souhaite commander : ${product.name}${detail}${priceText}. Pouvez-vous me confirmer la disponibilité et les modalités de livraison ?`
   )
 }
 
@@ -63,7 +64,7 @@ export function buildCartWhatsAppLink(items: Array<{
 export const products: Product[] = [
   {
     id: "1",
-    name: "Sac de Couchage Ultraléger",
+    name: "Sac de Couchage",
     tagline: "Confortable, compact et léger — votre cocon pour toutes les nuits",
     description:
       "Conçu pour les nuits fraîches, ce sac de couchage se glisse dans une pochette minuscule grâce à sa fabrication 3R. Sa doublure polaire douce et sa forme cocon limitent les pertes de chaleur, tandis que le zip à glissière large évite les accrocs. Idéal pour le bivouac et la randonnée.",
@@ -80,7 +81,7 @@ export const products: Product[] = [
       "Guide de rangement",
     ],
     careTips: [
-      "Aérer et sécher après chaque usage",
+      "Aérir et sécher après chaque usage",
       "Ranger en vrac dans son sac, jamais compressé longtemps",
       "Nettoyer en machine à 30°C sans assouplissant",
     ],
@@ -102,8 +103,8 @@ export const products: Product[] = [
       },
     ],
     variants: [
-      { id: "1a", name: "Standard 5°C", price: 299, inStock: true },
-      { id: "1b", name: "Hivernal -5°C", price: 399, inStock: true },
+      { id: "1a", name: "Standard 5°C", price: 220, inStock: true },
+      { id: "1b", name: "Hivernal -5°C", price: 220, inStock: true },
     ],
     category: "Couchage & Tente",
     weight: "0,9 kg",
@@ -112,8 +113,8 @@ export const products: Product[] = [
   },
   {
     id: "2",
-    name: "Tente 2 Personnes Imperméable",
-    tagline: "Montée en 3 minutes, étanche à 3000 mm — la pluie ne vous rattrapera plus",
+    name: "Tente 2 personnes",
+    tagline: "Facile à monter, imperméable — reposez-vous sereinement sous la nuit",
     description:
       "Cette tente à double paroi se monte en un clin d'œil grâce à ses sardines auto-bloquantes et sa structure légère. Sa toile enduite 3000 mm résiste aux fortes averses, tandis que ses deux portes et sa chambre d'habitation spacieuse assurent confort et rangement. Un ancrage sûr même par vent.",
     keySpecs: [
@@ -151,8 +152,8 @@ export const products: Product[] = [
       },
     ],
     variants: [
-      { id: "2a", name: "Compact 2P", price: 599, inStock: true },
-      { id: "2b", name: "Premium 2P + Auvent", price: 749, inStock: true },
+      { id: "2a", name: "Standard 2P", price: 300, inStock: true },
+      { id: "2b", name: "Premium 2P + Auvent", price: 300, inStock: true },
     ],
     category: "Couchage & Tente",
     weight: "2,1 kg",
@@ -161,10 +162,10 @@ export const products: Product[] = [
   },
   {
     id: "3",
-    name: "Lampe Frontale Rechargeable",
-    tagline: "1200 lumens, USB-C, étanche — la lumière qui suit vos aventures",
+    name: "Torche / Lampe frontale",
+    tagline: "Puissante et rechargeable — éclairez vos pas sans limite",
     description:
-      "Compacte et ultra-légère, cette frontale rechargeable USB-C décline 5 modes lumineux jusqu'à 1200 lumens. Son autonomie de 30 heures en mode faible et son capteur de mouvement optionnel en font la compagne idéale pour la nuit en randonnée. Étanche IPX6 et anti-choc.",
+      "Compacte et ultra-légère, cette lampe frontale rechargeable USB-C décline 5 modes lumineux jusqu'à 1200 lumens. Son autonomie de 30 heures en mode faible et son capteur de mouvement optionnel en font la compagne idéale pour la nuit en randonnée. Étanche IPX6 et anti-choc.",
     keySpecs: [
       { label: "Lumens", value: "1200" },
       { label: "Autonomie", value: "30 h (faible)" },
@@ -200,8 +201,8 @@ export const products: Product[] = [
       },
     ],
     variants: [
-      { id: "3a", name: "Rechargeable 1200 lm", price: 199, inStock: true },
-      { id: "3b", name: "Rechargeable + Banc de charge", price: 249, inStock: true },
+      { id: "3a", name: "Standard 1200 lm", price: 140, inStock: true },
+      { id: "3b", name: "Premium + Banc de charge", price: 140, inStock: true },
     ],
     category: "Éclairage & Outils",
     weight: "62 g",
@@ -210,8 +211,8 @@ export const products: Product[] = [
   },
   {
     id: "4",
-    name: "Couteau Multifonction Randonnée",
-    tagline: "Lame 10 cm + 8 outils, manche ergo — l'outil qui fait tout",
+    name: "Couteau de camping / multifonction",
+    tagline: "Robuste et sécurisé — l'outil qui fait tout dans votre sac",
     description:
       "Une lame en acier inoxydable 440C, affûtage double tranchant et verrouillage à cran, combinée à 8 outils intégrés : pince, décapsuleur, scie, ciseaux… Le manche caoutchoucé anti-dérapant tient ferme même mouillé. Fiable, compact et sécurisé pour le transport.",
     keySpecs: [
@@ -249,8 +250,8 @@ export const products: Product[] = [
       },
     ],
     variants: [
-      { id: "4a", name: "Couteau seul", price: 199, inStock: true },
-      { id: "4b", name: "Couteau + Pochette + Affûteur", price: 249, inStock: true },
+      { id: "4a", name: "Standard", price: 140, inStock: true },
+      { id: "4b", name: "Complet + Pochette + Affûteur", price: 140, inStock: true },
     ],
     category: "Éclairage & Outils",
     weight: "190 g",
@@ -259,8 +260,8 @@ export const products: Product[] = [
   },
   {
     id: "5",
-    name: "Matelas Mousse Trekking",
-    tagline: "Isolant, pliable, ultraléger — 3 cm de confort qui tient dans un poing",
+    name: "Matelas mousse de trekking",
+    tagline: "Isolant, pliable et ultraléger — le confort sous votre litière",
     description:
       "Cette mousse à cellules fermées, pliable en 6 segments, isole du sol froid (R=2) et absorbe les chocs. Son revêtement antidérapant et son poids plume (280 g) en font l'accessoire parfait à glisser au fond de votre sac. Se roule, s'empile et se range en moins de 10 secondes.",
     keySpecs: [
@@ -297,8 +298,8 @@ export const products: Product[] = [
       },
     ],
     variants: [
-      { id: "5a", name: "Standard 3 cm", price: 149, inStock: true },
-      { id: "5b", name: "Épais 5 cm + Pochette", price: 199, inStock: true },
+      { id: "5a", name: "Standard 3 cm", price: 140, inStock: true },
+      { id: "5b", name: "Épais 5 cm + Pochette", price: 140, inStock: true },
     ],
     category: "Couchage & Tente",
     weight: "280 g",
@@ -307,8 +308,8 @@ export const products: Product[] = [
   },
   {
     id: "6",
-    name: "Kit Anti-Insectes & Rangement",
-    tagline: "Moustiquaire, spray et pochette de rangement — la protection complète",
+    name: "Kit / outils anti-insectes & rangement",
+    tagline: "Moustiquaire, protection ou kit anti-insectes pratique — couvrez tous vos besoins",
     description:
       "Ce kit regroupe une moustiquaire universelle en 210D, un pulvérisateur de protection longue durée de 200 ml et une pochette zippée pour vos médicaments et petites affaires. Prêt à l'emploi, il couvre les besoins de 2 à 4 personnes et se glisse dans un sac de bivouac.",
     keySpecs: [
@@ -346,8 +347,8 @@ export const products: Product[] = [
       },
     ],
     variants: [
-      { id: "6a", name: "Kit Base", price: 179, inStock: true },
-      { id: "6b", name: "Kit Complet + Trousse", price: 249, inStock: true },
+      { id: "6a", name: "Standard", price: 150, inStock: true },
+      { id: "6b", name: "Complet + Trousse", price: 150, inStock: true },
     ],
     category: "Trekking & Protection",
     weight: "420 g",
@@ -356,8 +357,8 @@ export const products: Product[] = [
   },
   {
     id: "7",
-    name: "Bâtons de Marche Réglables",
-    tagline: "Paire de 2, 3 positions, poignées ergo — stabilité et confort à chaque pas",
+    name: "Bâtons de marche",
+    tagline: "Réglables et ergonomiques — portez vos épaules lourtes loin de vous",
     description:
       "Ces bâtons en alu 7075 se règlent de 60 à 125 cm en un clic grâce à leur système de molette. Les poignées caoutchoutees et les sangles ergonomiques répartissent la charge et épargnent vos épaules. Le frein de blocage et le patin interchangeable (neige/roche) s'adaptent à tous les terrains.",
     keySpecs: [
@@ -395,8 +396,8 @@ export const products: Product[] = [
       },
     ],
     variants: [
-      { id: "7a", name: "1 Bâton Alu", price: 199, inStock: true },
-      { id: "7b", name: "Paire Réglable + Pattes Neige", price: 349, inStock: true },
+      { id: "7a", name: "1 Bâton Alu", price: 180, inStock: true },
+      { id: "7b", name: "Paire Réglable + Pattes Neige", price: 180, inStock: true },
     ],
     category: "Trekking & Protection",
     weight: "420 g / paire",

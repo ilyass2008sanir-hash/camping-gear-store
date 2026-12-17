@@ -12,15 +12,23 @@ const angleLabels: Record<string, string> = {
 
 type ProductCardProps = {
   product: Product
+  onClick?: (product: Product) => void
 }
 
-export const ProductCard = ({ product }: ProductCardProps) => {
+export const ProductCard = ({ product, onClick }: ProductCardProps) => {
   const [selectedVariant, setSelectedVariant] = useState(product.variants[0] || null)
   const [currentAngle, setCurrentAngle] = useState(0)
   const { addToCart } = useCart()
 
+  const handleClick = () => {
+    if (onClick) onClick(product)
+  }
+
   return (
-    <div className="bg-card rounded-xl overflow-hidden shadow-lg border border-border hover:shadow-xl transition-shadow flex flex-col">
+    <div
+      onClick={handleClick}
+      className="bg-card rounded-xl overflow-hidden shadow-lg border border-border hover:shadow-xl transition-shadow flex flex-col cursor-pointer"
+    >
       <div className="relative group">
         <div className="relative h-64 w-full overflow-hidden">
           <img
@@ -34,7 +42,10 @@ export const ProductCard = ({ product }: ProductCardProps) => {
             {product.images.map((img, idx) => (
               <button
                 key={idx}
-                onClick={() => setCurrentAngle(idx)}
+                onClick={(e) => {
+                  e.stopPropagation()
+                  setCurrentAngle(idx)
+                }}
                 className={`px-2 py-0.5 rounded-full text-[10px] font-medium transition-colors ${
                   currentAngle === idx
                     ? "bg-white text-slate-900"
@@ -67,15 +78,16 @@ export const ProductCard = ({ product }: ProductCardProps) => {
         <div className="mt-auto">
           <div className="flex items-center justify-between mb-3">
             <span className="text-xl font-bold text-forest-700">
-              {selectedVariant?.price ?? 0} {product.currency}
+              {selectedVariant?.price ?? 0} DH
             </span>
             <select
+              onClick={(e) => e.stopPropagation()}
               value={selectedVariant?.id ?? ""}
               onChange={(e) => {
                 const v = product.variants.find((v) => v.id === e.target.value)
                 if (v) setSelectedVariant(v)
               }}
-              className="text-sm border border-slate-300 rounded px-2 py-1.5 bg-white text-slate-700 focus:outline-none focus:border-forest-500"
+              className="text-sm border border-slate-300 rounded px-2 py-1.5 bg-white text-slate-700 focus:outline-none focus:border-forest-500 cursor-pointer"
             >
               {product.variants.map((v) => (
                 <option key={v.id} value={v.id}>
@@ -87,35 +99,47 @@ export const ProductCard = ({ product }: ProductCardProps) => {
 
           <div className="flex gap-2">
             <button
-              onClick={() =>
+              onClick={(e) => {
+                e.stopPropagation()
                 selectedVariant &&
-                addToCart({
-                  productId: product.id,
-                  variantId: selectedVariant.id,
-                  quantity: 1,
-                  name: product.name,
-                  price: selectedVariant.price,
-                  image: product.images[0].url,
-                  variantName: selectedVariant.name,
-                })
-              }
+                  addToCart({
+                    productId: product.id,
+                    variantId: selectedVariant.id,
+                    quantity: 1,
+                    name: product.name,
+                    price: selectedVariant.price,
+                    image: product.images[0].url,
+                    variantName: selectedVariant.name,
+                  })
+              }}
               disabled={!selectedVariant?.inStock}
-              className="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg border border-forest-500 text-forest-700 hover:bg-forest-50 text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg border border-forest-500 text-forest-700 hover:bg-forest-50 text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <FiShoppingCart />
               Panier
             </button>
 
             <a
-              href={buildProductWhatsAppLink(product, selectedVariant?.name)}
+              href={buildProductWhatsAppLink(product, selectedVariant?.name, selectedVariant?.price)}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg bg-[#25D366] text-white text-sm font-semibold hover:bg-[#1da851] transition-colors"
+              onClick={(e) => e.stopPropagation()}
+              className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg bg-[#25D366] text-white text-sm font-semibold hover:bg-[#1da851] transition-colors text-center"
             >
               <FaWhatsapp className="text-base" />
-              Commander sur WhatsApp
+              Commander
             </a>
           </div>
+
+          <button
+            onClick={(e) => {
+              e.stopPropagation()
+              handleClick()
+            }}
+            className="mt-3 w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-dashed border-slate-300 text-slate-600 hover:border-forest-500 hover:text-forest-700 text-sm font-medium transition-colors"
+          >
+            Voir les détails
+          </button>
         </div>
       </div>
     </div>
