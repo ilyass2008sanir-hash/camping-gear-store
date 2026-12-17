@@ -18,7 +18,9 @@ export const Footer = () => {
             </p>
             <p className="text-sm text-slate-400 mb-4">
               <FiMail className="inline mr-2" />
-              hello@campinggear.co
+              <a href="mailto:campusessentiel.contact@gmail.com" className="hover:text-white transition-colors">
+                campusessentiel.contact@gmail.com
+              </a>
             </p>
             <a
               href="https://wa.me/212708211008"

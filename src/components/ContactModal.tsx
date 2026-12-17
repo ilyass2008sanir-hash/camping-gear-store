@@ -4,7 +4,7 @@ import { FaWhatsapp } from "react-icons/fa"
 export const ContactModal = () => {
   const contactInfo = {
     phone: "+212 708-211008",
-    email: "hello@campinggear.co",
+    email: "campusessentiel.contact@gmail.com",
     location: "Rabat & Casablanca, Maroc / Livraison partout",
     whatsapp: "https://wa.me/212708211008",
   }
