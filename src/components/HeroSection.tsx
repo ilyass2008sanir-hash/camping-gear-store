@@ -1,0 +1,63 @@
+import { RiArrowLeftSLine, RiArrowRightSLine } from "react-icons/ri"
+import { useState } from "react"
+
+export const HeroSection = () => {
+  const [currentSlide, setCurrentSlide] = useState(0)
+  const slides = [
+    {
+      title: "Gear Up for the Wild",
+      subtitle: "Premium camping tools tested in the field",
+      image: "https://images.unsplash.com/photo-1587369675617-7e5c1d74c9e9?auto=format&fit=crop&w=1600&q=80",
+      alt: "Camping scene with gear",
+    },
+    {
+      title: "Lightweight. Durable. Essential.",
+      subtitle: "From stoves to shelters, we've got you covered",
+      image: "https://images.unsplash.com/photo-1587369675617-7e5c1d74c9e9?auto=format&fit=crop&w=1600&q=80",
+      alt: "Camping gear closeup",
+    },
+  ]
+
+  return (
+    <section className="pt-24 pb-16 bg-slate-50">
+      <div className="max-w-7xl mx-auto px-4">
+        <div className="relative h-96 md:h-[600px]">
+          <div className="absolute inset-0">
+            <img
+              src={slides[currentSlide].image}
+              alt={slides[currentSlide].alt}
+              className="object-cover w-full h-full"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+          </div>
+
+          <div className="absolute inset-0 flex items-end justify-between px-4 pb-8">
+            <div className="text-white text-center">
+              <h2 className="text-4xl font-serif font-bold md:text-5xl mb-2">
+                {slides[currentSlide].title}
+              </h2>
+              <p className="text-lg md:text-xl max-w-xl">
+                {slides[currentSlide].subtitle}
+              </p>
+            </div>
+
+            <div className="flex space-x-2">
+              <button
+                onClick={() => setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length)}
+                className="p-3 bg-white/20 hover:bg-white/30 rounded-full text-white"
+              >
+                <RiArrowLeftSLine />
+              </button>
+              <button
+                onClick={() => setCurrentSlide((prev) => (prev + 1) % slides.length)}
+                className="p-3 bg-white/20 hover:bg-white/30 rounded-full text-white"
+              >
+                <RiArrowRightSLine />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
