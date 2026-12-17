@@ -1,10 +1,17 @@
-import { FiShoppingCart } from "react-icons/fi"
 import { useState } from "react"
+import { FaWhatsapp } from "react-icons/fa"
+import { FiShoppingCart } from "react-icons/fi"
 import { useCart } from "../context/CartContext"
-import { products } from "../data/products"
+import { buildProductWhatsAppLink, type Product } from "../data/products"
+
+const angleLabels: Record<string, string> = {
+  front: "Studio",
+  detail: "Détail",
+  "in-use": "En situation",
+}
 
 type ProductCardProps = {
-  product: typeof products[number]
+  product: Product
 }
 
 export const ProductCard = ({ product }: ProductCardProps) => {
@@ -13,73 +20,101 @@ export const ProductCard = ({ product }: ProductCardProps) => {
   const { addToCart } = useCart()
 
   return (
-    <div className="bg-card rounded-xl overflow-hidden shadow-lg border border-border hover:shadow-xl transition-shadow">
+    <div className="bg-card rounded-xl overflow-hidden shadow-lg border border-border hover:shadow-xl transition-shadow flex flex-col">
       <div className="relative group">
         <div className="relative h-64 w-full overflow-hidden">
           <img
             src={product.images[currentAngle].url}
             alt={product.images[currentAngle].alt}
+            loading="lazy"
             className="w-full h-full object-cover transition-opacity duration-300"
           />
 
-          <div className="absolute bottom-0 left-0 right-0 flex justify-center space-x-2 p-2">
+          <div className="absolute bottom-0 left-0 right-0 flex justify-center gap-3 p-2">
             {product.images.map((img, idx) => (
               <button
                 key={idx}
                 onClick={() => setCurrentAngle(idx)}
-                className={`w-2 h-2 rounded-full bg-white/70 hover:bg-white/90 transition-colors ${
-                  currentAngle === idx ? "bg-white" : ""
+                className={`px-2 py-0.5 rounded-full text-[10px] font-medium transition-colors ${
+                  currentAngle === idx
+                    ? "bg-white text-slate-900"
+                    : "bg-black/40 text-white hover:bg-black/60"
                 }`}
-              />
+              >
+                {angleLabels[img.angle] ?? img.angle}
+              </button>
             ))}
           </div>
         </div>
+      </div>
 
-        <div className="px-4 py-4">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-xs text-forest-500 font-medium">{product.category}</span>
-            <button
-              className="text-xs text-slate-500 hover:text-slate-800"
-              onClick={addToCart}
-            >
-              <FiShoppingCart className="mr-1" />
-              Add to Cart
-            </button>
-          </div>
+      <div className="px-4 py-4 flex flex-col flex-1">
+        <span className="text-xs text-forest-500 font-medium mb-1">{product.category}</span>
 
-          <h3 className="text-lg font-semibold text-foreground mb-1 line-clamp-2">
-            {product.name}
-          </h3>
+        <h3 className="text-lg font-semibold text-foreground mb-1">{product.name}</h3>
 
-          <p className="text-sm text-slate-600 mb-3 line-clamp-3">
-            {product.tagline}
-          </p>
+        <p className="text-sm text-slate-600 mb-3">{product.tagline}</p>
 
-          <div className="flex items-center space-x-4 mb-4">
-            <span className="text-xl font-bold text-forest-700">${selectedVariant?.price || 0}</span>
-            <button
-              disabled={!selectedVariant?.inStock}
-              className={`px-3 py-1 rounded ${
-                !selectedVariant?.inStock
-                  ? "bg-slate-200 text-slate-400 cursor-not-allowed"
-                  : "bg-forest-500 text-white hover:bg-forest-600"
-              }`}
-              onClick={() => {
-                const defaultVariant = product.variants.find((v) => v.id === product.variants[0].id)
-                if (defaultVariant) setSelectedVariant(defaultVariant)
+        <div className="grid grid-cols-2 gap-x-3 gap-y-1 mb-4">
+          {product.keySpecs.map((spec) => (
+            <div key={spec.label} className="text-xs text-slate-500">
+              <span className="font-medium text-slate-600">{spec.label} :</span>{" "}
+              {spec.value}
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-auto">
+          <div className="flex items-center justify-between mb-3">
+            <span className="text-xl font-bold text-forest-700">
+              {selectedVariant?.price ?? 0} {product.currency}
+            </span>
+            <select
+              value={selectedVariant?.id ?? ""}
+              onChange={(e) => {
+                const v = product.variants.find((v) => v.id === e.target.value)
+                if (v) setSelectedVariant(v)
               }}
+              className="text-sm border border-slate-300 rounded px-2 py-1.5 bg-white text-slate-700 focus:outline-none focus:border-forest-500"
             >
-              {selectedVariant?.inStock ? "Buy" : "Out of Stock"}
-            </button>
+              {product.variants.map((v) => (
+                <option key={v.id} value={v.id}>
+                  {v.name}
+                </option>
+              ))}
+            </select>
           </div>
 
-          <div className="space-y-1">
-            {product.keySpecs.map((spec) => (
-              <div key={spec.label} className="flex justify-between text-sm text-slate-500">
-                <span>{spec.label}:</span>
-                <span>{spec.value}</span>
-              </div>
-            ))}
+          <div className="flex gap-2">
+            <button
+              onClick={() =>
+                selectedVariant &&
+                addToCart({
+                  productId: product.id,
+                  variantId: selectedVariant.id,
+                  quantity: 1,
+                  name: product.name,
+                  price: selectedVariant.price,
+                  image: product.images[0].url,
+                  variantName: selectedVariant.name,
+                })
+              }
+              disabled={!selectedVariant?.inStock}
+              className="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg border border-forest-500 text-forest-700 hover:bg-forest-50 text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              <FiShoppingCart />
+              Panier
+            </button>
+
+            <a
+              href={buildProductWhatsAppLink(product, selectedVariant?.name)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg bg-[#25D366] text-white text-sm font-semibold hover:bg-[#1da851] transition-colors"
+            >
+              <FaWhatsapp className="text-base" />
+              Commander sur WhatsApp
+            </a>
           </div>
         </div>
       </div>

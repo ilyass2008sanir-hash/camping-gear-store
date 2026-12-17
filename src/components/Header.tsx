@@ -1,69 +1,96 @@
-import { RiMenu3Line, RiSearchLine } from 'react-icons/ri'
+import { RiMenu3Line, RiSearchLine, RiShoppingCart2Line } from 'react-icons/ri'
 import { useState } from 'react'
+import { useCart } from '../context/CartContext'
 
 export const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false)
+  const { totalItems } = useCart()
+
+  const openCart = () => {
+    const drawer = document.getElementById('cart-drawer')
+    if (!drawer) return
+    drawer.classList.remove('translate-x-full')
+    drawer.classList.add('translate-x-0')
+  }
+
+  const navLinks = [
+    { href: '/', label: 'Accueil' },
+    { href: '#produits', label: 'Produits' },
+    { href: '#contact', label: 'Contact' },
+  ]
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-sm border-b border-border px-4 py-4 md:px-6 md:py-6">
+    <header className="fixed top-0 left-0 right-0 z-40 bg-background/95 backdrop-blur-sm border-b border-border px-4 py-4">
       <div className="max-w-7xl mx-auto flex items-center justify-between">
-        <div className="flex items-center space-x-3">
-          <h1 className="text-2xl font-bold text-forest-700">Camping Gear Co.</h1>
+        <div className="flex items-center justify-between w-full md:w-auto">
+          <h1 className="text-xl md:text-2xl font-bold text-forest-700">Camp'Essentiel</h1>
           <button
             className="md:hidden text-forest-600 hover:text-forest-800"
             onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Open mobile menu"
+            aria-label="Ouvrir le menu"
           >
-            <RiMenu3Line />
+            <RiMenu3Line className="text-xl" />
           </button>
         </div>
 
         <nav className="hidden md:flex md:items-center md:space-x-8">
-          <a href="/" className="text-slate-700 hover:text-forest-700 transition-colors">
-            Home
-          </a>
-          <a href="/products" className="text-slate-700 hover:text-forest-700 transition-colors">
-            Products
-          </a>
-          <a href="/about" className="text-slate-700 hover:text-forest-700 transition-colors">
-            About
-          </a>
-          <a href="/contact" className="text-slate-700 hover:text-forest-700 transition-colors">
-            Contact
-          </a>
+          {navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="text-slate-700 hover:text-forest-700 transition-colors"
+            >
+              {link.label}
+            </a>
+          ))}
         </nav>
 
-        <div className="flex items-center space-x-3 md:space-x-4">
-          <button className="text-slate-600 hover:text-slate-800" aria-label="Search">
-            <RiSearchLine />
-          </button>
-          <button className="text-slate-600 hover:text-slate-800 relative" aria-label="Cart">
-            <div className="relative">
-              <RiMenu3Line />
-              <span className="absolute -top-1 -right-1 flex h-3 w-3 items-center justify-center rounded-full bg-forest-500 text-white text-xs">
-                0
+        <div className="hidden md:flex items-center space-x-4">
+          <a href="#produits" className="text-slate-600 hover:text-forest-700" aria-label="Rechercher">
+            <RiSearchLine className="text-lg" />
+          </a>
+          <button
+            onClick={openCart}
+            className="relative text-slate-600 hover:text-forest-700"
+            aria-label="Panier"
+          >
+            <RiShoppingCart2Line className="text-xl" />
+            {totalItems > 0 && (
+              <span className="absolute -top-2 -right-2 flex h-5 min-w-5 px-1 items-center justify-center rounded-full bg-forest-500 text-white text-[10px] font-bold">
+                {totalItems}
               </span>
-            </div>
+            )}
           </button>
         </div>
       </div>
 
       {menuOpen && (
-        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 flex items-center justify-center">
-          <div className="bg-white rounded-xl p-6 md:p-8 w-full max-w-md">
+        <div className="fixed inset-0 z-50" onClick={() => setMenuOpen(false)}>
+          <div className="absolute inset-0 bg-slate-900/50" />
+          <div
+            className="absolute top-16 right-4 bg-white rounded-xl shadow-xl p-6 w-56"
+            onClick={(e) => e.stopPropagation()}
+          >
             <nav className="space-y-4">
-              <a href="/" className="block text-lg font-medium text-forest-800 hover:text-forest-700">
-                Home
-              </a>
-              <a href="/products" className="block text-lg font-medium text-forest-800 hover:text-forest-700">
-                Products
-              </a>
-              <a href="/about" className="block text-lg font-medium text-forest-800 hover:text-forest-700">
-                About
-              </a>
-              <a href="/contact" className="block text-lg font-medium text-forest-800 hover:text-forest-700">
-                Contact
-              </a>
+              {navLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="block text-lg font-medium text-forest-800 hover:text-forest-600"
+                >
+                  {link.label}
+                </a>
+              ))}
+              <button
+                onClick={() => {
+                  setMenuOpen(false)
+                  openCart()
+                }}
+                className="block text-lg font-medium text-forest-800 hover:text-forest-600"
+              >
+                Panier ({totalItems})
+              </button>
             </nav>
           </div>
         </div>

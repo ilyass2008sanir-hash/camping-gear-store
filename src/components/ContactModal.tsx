@@ -1,41 +1,44 @@
 import { FiMail, FiPhone, FiMapPin, FiX } from "react-icons/fi"
-import { useState } from "react"
+import { FaWhatsapp } from "react-icons/fa"
 
 export const ContactModal = () => {
-  const [isOpen, setIsOpen] = useState(false)
-
   const contactInfo = {
-    name: "Camping Gear Co.",
     phone: "+212 708-211008",
     email: "hello@campinggear.co",
-    location: "Rabat & Casablanca, Morocco / Nationwide",
+    location: "Rabat & Casablanca, Maroc / Livraison partout",
     whatsapp: "https://wa.me/212708211008",
+  }
+
+  const closeModal = () => {
+    document.getElementById("contact-modal")?.classList.add("hidden")
   }
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm ${
-        isOpen ? "block" : "hidden"
-      }`}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm hidden"
       id="contact-modal"
+      onClick={closeModal}
     >
-      <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] p-6 md:p-8">
+      <div
+        className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 md:p-8 relative mx-4"
+        onClick={(e) => e.stopPropagation()}
+      >
         <button
-          className="absolute top-2 right-2 text-slate-500 hover:text-slate-800 text-xl"
-          onClick={() => setIsOpen(false)}
-          aria-label="Close contact modal"
+          className="absolute top-4 right-4 text-slate-500 hover:text-slate-800 text-xl"
+          onClick={closeModal}
+          aria-label="Fermer la fenêtre de contact"
         >
           <FiX />
         </button>
 
-        <h2 className="text-2xl font-bold text-foreground mb-6">Contact & Support</h2>
+        <h2 className="text-2xl font-bold text-foreground mb-6">Contact & Commande</h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div className="space-y-6">
             <div className="flex items-start gap-4">
               <FiMapPin className="h-5 w-5 text-forest-500 mt-1" />
               <div>
-                <h3 className="font-medium text-foreground">Location</h3>
+                <h3 className="font-medium text-foreground">Localisation</h3>
                 <p className="text-slate-600">{contactInfo.location}</p>
               </div>
             </div>
@@ -43,7 +46,7 @@ export const ContactModal = () => {
             <div className="flex items-start gap-4">
               <FiPhone className="h-5 w-5 text-forest-500 mt-1" />
               <div>
-                <h3 className="font-medium text-foreground">Phone</h3>
+                <h3 className="font-medium text-foreground">Téléphone</h3>
                 <p className="text-slate-600">{contactInfo.phone}</p>
               </div>
             </div>
@@ -51,50 +54,38 @@ export const ContactModal = () => {
             <div className="flex items-start gap-4">
               <FiMail className="h-5 w-5 text-forest-500 mt-1" />
               <div>
-                <h3 className="font-medium text-foreground">Email</h3>
+                <h3 className="font-medium text-foreground">E-mail</h3>
                 <p className="text-slate-600">{contactInfo.email}</p>
               </div>
             </div>
 
-            <div className="flex items-start gap-4">
-              <button
-                onClick={() => window.open(contactInfo.whatsapp, "_blank")}
-                className="flex items-center gap-2 py-2 px-4 bg-forest-500 text-white rounded-lg hover:bg-forest-600 transition-colors"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                </svg>
-                WhatsApp Order
-              </button>
-            </div>
+            <a
+              href={contactInfo.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 py-3 px-5 bg-[#25D366] text-white rounded-lg hover:bg-[#1da851] transition-colors font-semibold"
+            >
+              <FaWhatsapp className="text-lg" />
+              Commander sur WhatsApp
+            </a>
           </div>
 
-          <div className="border-l border-slate-200 pl-8">
-            <h3 className="text-lg font-semibold mb-4 text-forest-700">How to Order</h3>
+          <div className="md:border-l border-slate-200 md:pl-8">
+            <h3 className="text-lg font-semibold mb-4 text-forest-700">Comment commander</h3>
             <ol className="space-y-3 list-decimal list-inside text-slate-600">
-              <li>Add items to your cart</li>
-              <li>Click "Checkout via WhatsApp"</li>
-              <li>Your order details will auto-populate in WhatsApp</li>
-              <li>Confirm and send to our team</li>
-              <li>We'll confirm payment and arrange delivery</li>
+              <li>Ajoutez vos articles au panier</li>
+              <li>Cliquez sur « Commander sur WhatsApp »</li>
+              <li>Votre récapitulatif s'affiche automatiquement dans WhatsApp</li>
+              <li>Envoyez le message à notre équipe</li>
+              <li>Nous confirmons le paiement et la livraison</li>
             </ol>
 
-            <div className="mt-8">
+            <div className="mt-8 space-y-1">
               <p className="text-sm text-slate-500">
-                <strong>Business Hours:</strong> 9 AM - 6 PM GMT+1
+                <strong>Horaires :</strong> 9h - 18h (GMT+1), 7j/7
               </p>
               <p className="text-sm text-slate-500">
-                <strong>Shipping:</strong> Free on orders over 500 MAD
+                <strong>Livraison :</strong> gratuite dès 500 DH d'achat
               </p>
             </div>
           </div>

@@ -24,299 +24,390 @@ export type Product = {
   category: string
   weight: string
   materials: string[]
+  currency: string
+}
+
+export const WHATSAPP_NUMBER = "212708211008"
+export const whatsappBase = `https://wa.me/${WHATSAPP_NUMBER}`
+
+export function buildWhatsAppLink(message: string): string {
+  return `${whatsappBase}?text=${encodeURIComponent(message)}`
+}
+
+export function buildProductWhatsAppLink(product: Product, variantName?: string): string {
+  const detail = variantName ? ` (${variantName})` : ""
+  return buildWhatsAppLink(
+    `Bonjour, je souhaite commander : ${product.name}${detail}. Pouvez-vous me confirmer la disponibilité et les modalités de livraison ?`
+  )
+}
+
+export function buildCartWhatsAppLink(items: Array<{
+  name: string
+  variantName?: string
+  quantity: number
+  price: number
+  currency: string
+}>): string {
+  const lines = items.map(
+    (it, i) =>
+      `${i + 1}. ${it.name}${it.variantName ? ` (${it.variantName})` : ""} x${it.quantity} — ${it.price * it.quantity} ${it.currency}`
+  )
+  const total = items.reduce((s, it) => s + it.price * it.quantity, 0)
+  const message =
+    `Bonjour, je souhaite commander :\n` +
+    lines.join("\n") +
+    `\n\nTotal : ${total} ${items[0]?.currency ?? "DH"}\n\nMerci de me confirmer la disponibilité et les modalités de livraison.`
+  return buildWhatsAppLink(message)
 }
 
 export const products: Product[] = [
   {
     id: "1",
-    name: "Compact Backpacking Stove",
-    tagline: "Boil water fast, lighten your pack",
-    description: "The Compact Backpacking Stove is a ultralight, wind-resistant canister stove designed for solo hikers and minimalist campers. It folds flat, fits in a pocket, and delivers 9,000 BTU output with a piezo ignition that works in freezing temps.",
+    name: "Sac de Couchage Ultraléger",
+    tagline: "Confortable, compact et léger — votre cocon pour toutes les nuits",
+    description:
+      "Conçu pour les nuits fraîches, ce sac de couchage se glisse dans une pochette minuscule grâce à sa fabrication 3R. Sa doublure polaire douce et sa forme cocon limitent les pertes de chaleur, tandis que le zip à glissière large évite les accrocs. Idéal pour le bivouac et la randonnée.",
     keySpecs: [
-      { label: "Weight", value: "56 g" },
-      { label: "Fuel Type", value: "Isobutane/Propane canister" },
-      { label: "Boil Time", value: "3.5 min (0.5 L water)" },
-      { label: "Packed Size", value: "45 × 25 × 12 mm" },
+      { label: "Température confort", value: "5°C" },
+      { label: "Poids", value: "0,9 kg" },
+      { label: "Dimensions (rangé)", value: "20 × 35 cm" },
+      { label: "Matière", value: "Polaire + TPU 3R" },
     ],
     whatInBox: [
-      "Stove body",
-      "Integrated windscreen",
-      "Pot support",
-      "Piezo ignition",
-      "Storage pouch",
+      "Sac de couchage",
+      "Pochette de compression",
+      "Sac à linge intérieur",
+      "Guide de rangement",
     ],
     careTips: [
-      "Clean burner head after each use with a soft brush",
-      "Store in a dry place away from direct sunlight",
-      "Replace fuel canister if damaged or expired",
+      "Aérer et sécher après chaque usage",
+      "Ranger en vrac dans son sac, jamais compressé longtemps",
+      "Nettoyer en machine à 30°C sans assouplissant",
     ],
     images: [
       {
-        url: "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=800&q=80",
-        alt: "Compact stove set with windscreen ready on a rock at camp",
+        url: "https://images.unsplash.com/photo-1558477280-1bfed08ea5db?auto=format&fit=crop&w=800&q=80",
+        alt: "Sac de couchage bleu étalé au pied d'une montagne",
         angle: "front",
       },
       {
-        url: "https://images.unsplash.com/photo-1631635589499-afd87d52bf64?auto=format&fit=crop&w=800&q=80",
-        alt: "Close-up of canister stove burner head and ignition",
+        url: "https://images.unsplash.com/photo-1706467998521-c100ef713a20?auto=format&fit=crop&w=800&q=80",
+        alt: "Gros plan sur la doublure polaire et le zip",
         angle: "detail",
       },
       {
-        url: "https://images.unsplash.com/photo-1537905569824-f89f14cceb68?auto=format&fit=crop&w=800&q=80",
-        alt: "Stove boiling water on a campsite table with steam rising",
+        url: "https://images.unsplash.com/photo-1546933734-b753f5c76e70?auto=format&fit=crop&w=800&q=80",
+        alt: "Sac de couchage déployé sur un matelas, en situation de bivouac",
         angle: "in-use",
       },
     ],
     variants: [
-      { id: "1a", name: "Stove Only", price: 89, inStock: true },
-      { id: "1b", name: "Stove + Fuel Canister", price: 119, inStock: true },
+      { id: "1a", name: "Standard 5°C", price: 299, inStock: true },
+      { id: "1b", name: "Hivernal -5°C", price: 399, inStock: true },
     ],
-    category: "Camp Kitchen & Stoves",
-    weight: "56 g",
-    materials: ["Titanium alloy", "Stainless steel", "Brass"],
+    category: "Couchage & Tente",
+    weight: "0,9 kg",
+    materials: ["Polaire RCT", "Membrane TPU 3R", "Zip YKK"],
+    currency: "DH",
   },
   {
     id: "2",
-    name: "Full-Grain Bushcraft Knife",
-    tagline: "A blade that earns its keep",
-    description: "Hand-forged from 1095 high-carbon steel, this full-tang bushcraft knife features a 4-inch drop-point blade with a Scandinavian grind. The full-grain leather sheath and contoured walnut handle ensure a secure grip in all weather conditions.",
+    name: "Tente 2 Personnes Imperméable",
+    tagline: "Montée en 3 minutes, étanche à 3000 mm — la pluie ne vous rattrapera plus",
+    description:
+      "Cette tente à double paroi se monte en un clin d'œil grâce à ses sardines auto-bloquantes et sa structure légère. Sa toile enduite 3000 mm résiste aux fortes averses, tandis que ses deux portes et sa chambre d'habitation spacieuse assurent confort et rangement. Un ancrage sûr même par vent.",
     keySpecs: [
-      { label: "Blade Length", value: "102 mm (4 in)" },
-      { label: "Total Length", value: "229 mm (9 in)" },
-      { label: "Weight", value: "210 g" },
-      { label: "Blade Steel", value: "1095 High-Carbon" },
-      { label: "Hardness", value: "58-60 HRC" },
+      { label: "Capacité", value: "2 personnes" },
+      { label: "Colonne d'eau", value: "3000 mm" },
+      { label: "Poids", value: "2,1 kg" },
+      { label: "Dimensions", value: "210 × 130 × 100 cm" },
     ],
     whatInBox: [
-      "Bushcraft knife",
-      "Full-grain leather sheath",
-      "Fire steel striker",
-      "Waxed cord lanyard",
+      "Toile + double paroi",
+      "Mâts en alu 7001",
+      "10 sardines auto-bloquantes",
+      "Sac de transport",
     ],
     careTips: [
-      "Oil blade with food-safe mineral oil monthly",
-      "Sharpen with a ceramic rod or diamond stone",
-      "Condition leather sheath with neatsfoot oil",
+      "Ne jamais ranger mouillée",
+      "Brosser les coutures après chaque sortie",
+      "Vérifier les sardines avant l'usage",
+    ],
+    images: [
+      {
+        url: "https://images.unsplash.com/photo-1557031964-b2e47d075e75?auto=format&fit=crop&w=800&q=80",
+        alt: "Tente bleue montée sur une pelouse",
+        angle: "front",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1568925636419-1c795efe7d7a?auto=format&fit=crop&w=800&q=80",
+        alt: "Vue intérieure de la chambre d'habitation",
+        angle: "detail",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1496545672447-f699b503d270?auto=format&fit=crop&w=800&q=80",
+        alt: "Tente 2P plantée au sommet d'une falaise, en situation",
+        angle: "in-use",
+      },
+    ],
+    variants: [
+      { id: "2a", name: "Compact 2P", price: 599, inStock: true },
+      { id: "2b", name: "Premium 2P + Auvent", price: 749, inStock: true },
+    ],
+    category: "Couchage & Tente",
+    weight: "2,1 kg",
+    materials: ["Toile PU 3000 mm", "Mâts alu 7001", "Zips étanches"],
+    currency: "DH",
+  },
+  {
+    id: "3",
+    name: "Lampe Frontale Rechargeable",
+    tagline: "1200 lumens, USB-C, étanche — la lumière qui suit vos aventures",
+    description:
+      "Compacte et ultra-légère, cette frontale rechargeable USB-C décline 5 modes lumineux jusqu'à 1200 lumens. Son autonomie de 30 heures en mode faible et son capteur de mouvement optionnel en font la compagne idéale pour la nuit en randonnée. Étanche IPX6 et anti-choc.",
+    keySpecs: [
+      { label: "Lumens", value: "1200" },
+      { label: "Autonomie", value: "30 h (faible)" },
+      { label: "Étanchéité", value: "IPX6" },
+      { label: "Poids", value: "62 g" },
+    ],
+    whatInBox: [
+      "Lampe frontale",
+      "Câble USB-C",
+      "Sangle ajustable",
+      "Manuel",
+    ],
+    careTips: [
+      "Recharger avant un long stockage",
+      "N'utiliser que des adaptateurs certifiés",
+      "Sécher après un usage sous la pluie",
+    ],
+    images: [
+      {
+        url: "https://images.unsplash.com/photo-1517457773273-412ec74a18cd?auto=format&fit=crop&w=800&q=80",
+        alt: "Lampe frontale posée sur un fond neutre",
+        angle: "front",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1788206857337-a6c63eafdacd?auto=format&fit=crop&w=800&q=80",
+        alt: "Gros plan sur la lentille LED et le bouton de commande",
+        angle: "detail",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1516825295207-81549bdd014c?auto=format&fit=crop&w=800&q=80",
+        alt: "Lampe allumée sur un sentier de montagne, la nuit",
+        angle: "in-use",
+      },
+    ],
+    variants: [
+      { id: "3a", name: "Rechargeable 1200 lm", price: 199, inStock: true },
+      { id: "3b", name: "Rechargeable + Banc de charge", price: 249, inStock: true },
+    ],
+    category: "Éclairage & Outils",
+    weight: "62 g",
+    materials: ["Coque ABS", "LED XHP", "Batterie Li-Po"],
+    currency: "DH",
+  },
+  {
+    id: "4",
+    name: "Couteau Multifonction Randonnée",
+    tagline: "Lame 10 cm + 8 outils, manche ergo — l'outil qui fait tout",
+    description:
+      "Une lame en acier inoxydable 440C, affûtage double tranchant et verrouillage à cran, combinée à 8 outils intégrés : pince, décapsuleur, scie, ciseaux… Le manche caoutchoucé anti-dérapant tient ferme même mouillé. Fiable, compact et sécurisé pour le transport.",
+    keySpecs: [
+      { label: "Lame", value: "10 cm (440C)" },
+      { label: "Outils", value: "9 fonctions" },
+      { label: "Poids", value: "190 g" },
+      { label: "Manche", value: "Caoutchouc" },
+    ],
+    whatInBox: [
+      "Couteau multifonction",
+      "Pochette nylon",
+      "Affûteur",
+      "Manuel",
+    ],
+    careTips: [
+      "Nettoyer la lame après chaque usage",
+      "Ranger dans la pochette, pas dans la poche",
+      "Huiler le pivot une fois par mois",
     ],
     images: [
       {
         url: "https://images.unsplash.com/photo-1588597575483-f4e43e191c94?auto=format&fit=crop&w=800&q=80",
-        alt: "Hero front 3/4 shot of knife on wooden table",
+        alt: "Couteau posé sur une table de bois",
         angle: "front",
       },
       {
         url: "https://images.unsplash.com/photo-1592066020953-4b41cc1e6d00?auto=format&fit=crop&w=800&q=80",
-        alt: "Close-up of blade edge and Scandinavian grind",
+        alt: "Gros plan sur la lame et le verrou",
         angle: "detail",
       },
       {
         url: "https://images.unsplash.com/photo-1579232289876-ed4b4ffccb09?auto=format&fit=crop&w=800&q=80",
-        alt: "Knife in use splitting kindling at camp",
+        alt: "Couteau en train de découper au camp",
         angle: "in-use",
       },
     ],
     variants: [
-      { id: "2a", name: "Knife Only", price: 159, inStock: true },
-      { id: "2b", name: "Knife + Fire Steel + Lanyard", price: 189, inStock: true },
+      { id: "4a", name: "Couteau seul", price: 199, inStock: true },
+      { id: "4b", name: "Couteau + Pochette + Affûteur", price: 249, inStock: true },
     ],
-    category: "Navigation & Multi-Tools",
-    weight: "210 g",
-    materials: ["1095 High-Carbon Steel", "Walnut Handle", "Full-Grain Leather"],
-  },
-  {
-    id: "3",
-    name: "Rechargeable Camp Lantern",
-    tagline: "1000 lumens, 360° warmth, all night",
-    description: "The Rechargeable Camp Lantern provides 360° warm white light at up to 1,000 lumens, adjustable brightness, and a built-in 10,000 mAh power bank. IPX6 water-resistant, USB-C rechargeable, and includes a magnetic base for quick setup on tent poles or metal surfaces.",
-    keySpecs: [
-      { label: "Max Lumens", value: "1,000" },
-      { label: "Battery Capacity", value: "10,000 mAh" },
-      { label: "Runtime", value: "Up to 120 hrs (low)" },
-      { label: "Water Resistance", value: "IPX6" },
-      { label: "Charge Time", value: "4 hrs (USB-C)" },
-    ],
-    whatInBox: [
-      "Lantern body",
-      "USB-C charging cable",
-      "Magnetic base",
-      "Carabiner hook",
-      "Quick-start guide",
-    ],
-    careTips: [
-      "Recharge fully before storage",
-      "Wipe down with damp cloth after use",
-      "Avoid submerging beyond IPX6 rating",
-    ],
-    images: [
-      {
-        url: "https://images.unsplash.com/photo-1555488205-d5e67846cf40?auto=format&fit=crop&w=800&q=80",
-        alt: "Lantern glowing on campsite table at night",
-        angle: "front",
-      },
-      {
-        url: "https://images.unsplash.com/photo-1596093019686-550d740a2870?auto=format&fit=crop&w=800&q=80",
-        alt: "Close-up of USB-C port and control buttons",
-        angle: "detail",
-      },
-      {
-        url: "https://images.unsplash.com/photo-1620354844460-766aa8db3f12?auto=format&fit=crop&w=800&q=80",
-        alt: "Lantern hanging inside tent illuminating interior",
-        angle: "in-use",
-      },
-    ],
-    variants: [
-      { id: "3a", name: "Lantern Only", price: 89, inStock: true },
-      { id: "3b", name: "Lantern + Magnetic Base", price: 99, inStock: true },
-    ],
-    category: "Lighting & Power",
-    weight: "340 g",
-    materials: ["ABS Plastic", "Silicone Gasket", "Aluminum Alloy"],
-  },
-  {
-    id: "4",
-    name: "Insulated Thermal Bottle & Cookset",
-    tagline: "Hot coffee, cold drinks, ready to cook",
-    description: "This 1.5-liter insulated thermal bottle features a stainless-steel vacuum wall, a screw-top lid that doubles as a 500 ml cooking pot, and a built-in nesting cup. Keeps liquids hot for 12 hrs, cold for 24 hrs, and nests compactly for pack efficiency.",
-    keySpecs: [
-      { label: "Capacity", value: "1.5 L (bottle) + 0.5 L (pot)" },
-      { label: "Weight", value: "380 g" },
-      { label: "Insulation", value: "Vacuum double-wall" },
-      { label: "Temp Retention", value: "Hot 12 h / Cold 24 h" },
-      { label: "Material", value: "18/8 Stainless Steel" },
-    ],
-    whatInBox: [
-      "Thermal bottle",
-      "Screw-top lid/pot",
-      "Nesting cup",
-      "Silicone gasket",
-      "Mesh carry bag",
-    ],
-    careTips: [
-      "Hand wash only",
-      "Avoid bleach or abrasive cleaners",
-      "Store with lid off to prevent odor",
-    ],
-    images: [
-      {
-        url: "https://images.unsplash.com/photo-1539183204366-63a0589187ab?auto=format&fit=crop&w=800&q=80",
-        alt: "Bottle and pot set on trail bench",
-        angle: "front",
-      },
-      {
-        url: "https://images.unsplash.com/photo-1515696955266-4f67e13219e8?auto=format&fit=crop&w=800&q=80",
-        alt: "Close-up of lid threads and nesting cup",
-        angle: "detail",
-      },
-      {
-        url: "https://images.unsplash.com/photo-1529385101576-4e03aae38ffc?auto=format&fit=crop&w=800&q=80",
-        alt: "Cooking soup over stove using the pot",
-        angle: "in-use",
-      },
-    ],
-    variants: [
-      { id: "4a", name: "Bottle + Pot + Cup", price: 79, inStock: true },
-      { id: "4b", name: "Full Set + Mesh Bag", price: 94, inStock: true },
-    ],
-    category: "Camp Kitchen & Stoves",
-    weight: "380 g",
-    materials: ["18/8 Stainless Steel", "Food-grade Silicone"],
+    category: "Éclairage & Outils",
+    weight: "190 g",
+    materials: ["Acier 440C", "Caoutchouc TPR", "Pochette Nylon"],
+    currency: "DH",
   },
   {
     id: "5",
-    name: "Weatherproof Gear Pack",
-    tagline: "35L, 100% waterproof, carry it all",
-    description: "The Weatherproof Gear Pack is a 35-liter roll-top backpack constructed from 1000D TPU-coated nylon with welded seams. It includes a ventilated hip belt, internal frame, and a dedicated wet/dry compartment. Built for multi-day treks and wet conditions.",
+    name: "Matelas Mousse Trekking",
+    tagline: "Isolant, pliable, ultraléger — 3 cm de confort qui tient dans un poing",
+    description:
+      "Cette mousse à cellules fermées, pliable en 6 segments, isole du sol froid (R=2) et absorbe les chocs. Son revêtement antidérapant et son poids plume (280 g) en font l'accessoire parfait à glisser au fond de votre sac. Se roule, s'empile et se range en moins de 10 secondes.",
     keySpecs: [
-      { label: "Capacity", value: "35 L" },
-      { label: "Weight", value: "1.2 kg" },
-      { label: "Waterproof Rating", value: "IPX8" },
-      { label: "Frame", value: "Internal aluminum stays" },
-      { label: "Dimensions", value: "55 × 30 × 20 cm" },
+      { label: "R-value", value: "2" },
+      { label: "Épaisseur", value: "3 cm" },
+      { label: "Poids", value: "280 g" },
+      { label: "Dimensions", value: "180 × 50 × 3 cm" },
     ],
     whatInBox: [
-      "Backpack",
-      "Rain cover",
-      "Hip belt padding",
-      "Frame stays",
-      "Compression straps",
+      "Matelas mousse",
+      "Sac de rangement",
+      "Guide d'utilisation",
     ],
     careTips: [
-      "Wipe down with wet cloth",
-      "Air dry after wet use",
-      "Reapply DWR spray annually",
+      "Ranger à plat, jamais roulé longtemps",
+      "Rincer et sécher en cas de contact avec le sel",
+      "Éviter tout contact prolongé avec les solvants",
     ],
     images: [
       {
-        url: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=800&q=80",
-        alt: "Pack on hiker's back on mountain ridge",
+        url: "https://images.unsplash.com/photo-1546933734-b753f5c76e70?auto=format&fit=crop&w=800&q=80",
+        alt: "Matelas mousse posé au sol, prêt à l'emploi",
         angle: "front",
       },
       {
-        url: "https://images.unsplash.com/photo-1509762774605-f07235a08f1f?auto=format&fit=crop&w=800&q=80",
-        alt: "Close-up of roll-top closure and welded seam",
+        url: "https://images.unsplash.com/photo-1708105559945-ad5d6612c78c?auto=format&fit=crop&w=800&q=80",
+        alt: "Gros plan sur la texture à cellules fermées",
         angle: "detail",
       },
       {
-        url: "https://images.unsplash.com/photo-1476979735039-2fdea9e9e407?auto=format&fit=crop&w=800&q=80",
-        alt: "Pack opened showing internal wet/dry compartment",
+        url: "https://images.unsplash.com/photo-1706467998521-c100ef713a20?auto=format&fit=crop&w=800&q=80",
+        alt: "Matelas plié et rangé dans un sac de bivouac",
         angle: "in-use",
       },
     ],
     variants: [
-      { id: "5a", name: "Pack Only", price: 179, inStock: true },
-      { id: "5b", name: "Pack + Rain Cover", price: 199, inStock: true },
+      { id: "5a", name: "Standard 3 cm", price: 149, inStock: true },
+      { id: "5b", name: "Épais 5 cm + Pochette", price: 199, inStock: true },
     ],
-    category: "Packs & Sleep Systems",
-    weight: "1.2 kg",
-    materials: ["1000D TPU-Coated Nylon", "Aluminum Stays", "YKK AquaGuard Zippers"],
+    category: "Couchage & Tente",
+    weight: "280 g",
+    materials: ["Mousse EVA/XPE", "Revêtement PVC"],
+    currency: "DH",
   },
   {
     id: "6",
-    name: "Ultralight Tarp Shelter",
-    tagline: "1.8kg, 4-season protection",
-    description: "The Ultralight Tarp Shelter is a 3×3 m DCF (Dyneema Composite Fabric) tarp with 10 reinforced guy-out points, titanium cord locks, and a full set of 3.5mm guylines. Sets up in under 2 minutes with trekking poles or branches.",
+    name: "Kit Anti-Insectes & Rangement",
+    tagline: "Moustiquaire, spray et pochette de rangement — la protection complète",
+    description:
+      "Ce kit regroupe une moustiquaire universelle en 210D, un pulvérisateur de protection longue durée de 200 ml et une pochette zippée pour vos médicaments et petites affaires. Prêt à l'emploi, il couvre les besoins de 2 à 4 personnes et se glisse dans un sac de bivouac.",
     keySpecs: [
-      { label: "Size", value: "3 × 3 m" },
-      { label: "Weight", value: "1.8 kg" },
-      { label: "Material", value: "DCF (Dyneema Composite Fabric)" },
-      { label: "Waterproof", value: "1,500 mm hydrostatic head" },
-      { label: "R-Value", value: "0.6" },
+      { label: "Moustiquaire", value: "210D, 2P" },
+      { label: "Protection", value: "Longue durée (12 h)" },
+      { label: "Capacité", value: "4 personnes" },
+      { label: "Poids", value: "420 g" },
     ],
     whatInBox: [
-      "DCF tarp",
-      "10 titanium cord locks",
-      "20 m 3.5 mm guylines",
-      "8 titanium stakes",
-      "Stuff sack",
+      "Moustiquaire + 8 sardines",
+      "Spray 200 ml",
+      "Pochette zippée",
+      "Guide",
     ],
     careTips: [
-      "Rinse with fresh water after salt exposure",
-      "Store loosely in a breathable sack",
-      "Patch small tears with DCF repair tape",
+      "Bien fixer la moustiquaire aux sardines",
+      "Stocker le spray à l'abri de la chaleur",
+      "Laver la moustiquaire au besoin",
     ],
     images: [
       {
-        url: "https://images.unsplash.com/photo-1645674364847-80dfeae3ef82?auto=format&fit=crop&w=800&q=80",
-        alt: "Tarp pitched between trees in forest",
+        url: "https://images.unsplash.com/photo-1586806974602-38abd4296951?auto=format&fit=crop&w=800&q=80",
+        alt: "Moustiquaire montée sur une tente de bivouac",
         angle: "front",
       },
       {
-        url: "https://images.unsplash.com/photo-1588585954086-ccdb0b57d266?auto=format&fit=crop&w=800&q=80",
-        alt: "Close-up of cord lock and guyline knot",
+        url: "https://images.unsplash.com/photo-1516893623281-98535aaa2205?auto=format&fit=crop&w=800&q=80",
+        alt: "Gros plan sur la maille fine de la moustiquaire",
         angle: "detail",
       },
       {
-        url: "https://images.unsplash.com/photo-1601690772364-13d8ca9cf930?auto=format&fit=crop&w=800&q=80",
-        alt: "Interior view of tarp shelter during rain",
+        url: "https://images.unsplash.com/photo-1747056032562-1c73b853a79d?auto=format&fit=crop&w=800&q=80",
+        alt: "Moustiquaire déployée et prête à l'usage",
         angle: "in-use",
       },
     ],
     variants: [
-      { id: "6a", name: "Tarp Only", price: 249, inStock: true },
-      { id: "6b", name: "Tarp + Stakes + Guylines", price: 299, inStock: true },
+      { id: "6a", name: "Kit Base", price: 179, inStock: true },
+      { id: "6b", name: "Kit Complet + Trousse", price: 249, inStock: true },
     ],
-    category: "Shelters & Tents",
-    weight: "1.8 kg",
-    materials: ["DCF (Dyneema Composite Fabric)", "Titanium Hardware"],
+    category: "Trekking & Protection",
+    weight: "420 g",
+    materials: ["Moustiquaire 210D", "Pochette PVC", "Spray 200 ml"],
+    currency: "DH",
   },
+  {
+    id: "7",
+    name: "Bâtons de Marche Réglables",
+    tagline: "Paire de 2, 3 positions, poignées ergo — stabilité et confort à chaque pas",
+    description:
+      "Ces bâtons en alu 7075 se règlent de 60 à 125 cm en un clic grâce à leur système de molette. Les poignées caoutchoutees et les sangles ergonomiques répartissent la charge et épargnent vos épaules. Le frein de blocage et le patin interchangeable (neige/roche) s'adaptent à tous les terrains.",
+    keySpecs: [
+      { label: "Longueur", value: "60–125 cm" },
+      { label: "Positions", value: "3 segments" },
+      { label: "Poids", value: "420 g / paire" },
+      { label: "Matière", value: "Alu 7075" },
+    ],
+    whatInBox: [
+      "Paire de bâtons",
+      "Patin neige + patin rock",
+      "Poignées de transport",
+      "Guide",
+    ],
+    careTips: [
+      "Rincer après un usage en milieu salé",
+      "Vérifier le blocage avant chaque descente",
+      "Changer le patin dès qu'il est usé",
+    ],
+    images: [
+      {
+        url: "https://images.unsplash.com/photo-1607194383665-b75c341d03d0?auto=format&fit=crop&w=800&q=80",
+        alt: "Bâton de marche adossé à un tronc",
+        angle: "front",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1598609644050-27130cad94f6?auto=format&fit=crop&w=800&q=80",
+        alt: "Gros plan sur la poignée et la sangle",
+        angle: "detail",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1778248842805-54e75d813b49?auto=format&fit=crop&w=800&q=80",
+        alt: "Randonneur équipé de deux bâtons dans une forêt",
+        angle: "in-use",
+      },
+    ],
+    variants: [
+      { id: "7a", name: "1 Bâton Alu", price: 199, inStock: true },
+      { id: "7b", name: "Paire Réglable + Pattes Neige", price: 349, inStock: true },
+    ],
+    category: "Trekking & Protection",
+    weight: "420 g / paire",
+    materials: ["Alu 7075", "Poignées caoutchouc", "Patin polyéthylène"],
+    currency: "DH",
+  },
+]
+
+export const CATEGORIES = [
+  "Tout",
+  "Couchage & Tente",
+  "Éclairage & Outils",
+  "Trekking & Protection",
 ]

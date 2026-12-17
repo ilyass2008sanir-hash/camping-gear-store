@@ -5,16 +5,16 @@ export const HeroSection = () => {
   const [currentSlide, setCurrentSlide] = useState(0)
   const slides = [
     {
-      title: "Gear Up for the Wild",
-      subtitle: "Premium camping tools tested in the field",
+      title: "Équipez-vous pour l'aventure",
+      subtitle: "7 essentiels de camping testés sur le terrain",
       image: "https://images.unsplash.com/photo-1508873696983-2dfd5898f08b?auto=format&fit=crop&w=1600&q=80",
-      alt: "Camping scene with gear",
+      alt: "Scène de camping avec du matériel",
     },
     {
-      title: "Lightweight. Durable. Essential.",
-      subtitle: "From stoves to shelters, we've got you covered",
+      title: "Léger. Solide. Essentiel.",
+      subtitle: "De la tente au sac de couchage, tout est là",
       image: "https://images.unsplash.com/photo-1444012104069-996724bf4a0a?auto=format&fit=crop&w=1600&q=80",
-      alt: "Tent set up in a forest clearing",
+      alt: "Tente installée dans une clairière",
     },
   ]
 
