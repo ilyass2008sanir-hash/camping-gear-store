@@ -290,8 +290,8 @@ export const products: Product[] = [
       },
     ],
     variants: [
-      { id: "4a", name: "Standard", price: 140, inStock: true },
-      { id: "4b", name: "Complet + Pochette + Affûteur", price: 140, inStock: true },
+      { id: "4a", name: "Standard", price: 60, inStock: true },
+      { id: "4b", name: "Complet + Pochette + Affûteur", price: 60, inStock: true },
     ],
     category: "Éclairage & Outils",
     weight: "190 g",
